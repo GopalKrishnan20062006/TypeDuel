@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="Challenge a live opponent in TypeDuel, the real-time typing race.">
+  <title>TypeDuel — Race your fingers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TypeDuel home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>type<span class="brand-accent">duel</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="online-count"><span class="online-dot"></span><span id="online-count">Connecting</span></span>
+        <span class="connection-pill" id="connection-status" data-status="connecting">Connecting</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen landing-screen" id="landing-screen">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span>THE LIVE TYPING ARENA</div>
+          <h1>Race your fingers.<br><span>Beat the clock.</span></h1>
+          <p class="hero-description">A head-to-head typing duel. Same passage, same starting line. Only your speed and precision decide the winner.</p>
+        </div>
+        <div class="join-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-kicker">READY WHEN YOU ARE</span>
+              <h2>Enter the arena</h2>
+            </div>
+            <span class="card-index">01 / 03</span>
+          </div>
+          <form id="match-form" novalidate>
+            <label for="username">YOUR CALLSIGN</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">@</span>
+              <input id="username" name="username" maxlength="18" minlength="2" placeholder="e.g. quickfox" autocomplete="nickname" required>
+            </div>
+            <p class="field-hint">2–18 characters · letters, numbers, spaces, _ or -</p>
+            <button class="button button-primary button-wide" id="find-match" type="submit">
+              <span>Find a match</span><span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+          <div class="card-foot"><span class="secure-mark" aria-hidden="true">◆</span> No account needed. Just type.</div>
+        </div>
+        <div class="how-it-works">
+          <div class="section-label">HOW TO PLAY</div>
+          <div class="steps">
+            <div class="step"><span class="step-number">01</span><div><strong>Get matched</strong><span>Find a live opponent</span></div></div>
+            <span class="step-divider" aria-hidden="true"></span>
+            <div class="step"><span class="step-number">02</span><div><strong>Type the passage</strong><span>Speed meets accuracy</span></div></div>
+            <span class="step-divider" aria-hidden="true"></span>
+            <div class="step"><span class="step-number">03</span><div><strong>Claim the win</strong><span>First to finish takes it</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen waiting-screen" id="waiting-screen" hidden>
+        <div class="waiting-card">
+          <div class="radar" aria-hidden="true"><span></span><i></i><b></b></div>
+          <div class="eyebrow">MATCHMAKING</div>
+          <h1>Finding your<br><span>next rival</span></h1>
+          <p id="search-status">Scanning the arena for an opponent…</p>
+          <div class="search-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button class="button button-secondary" id="cancel-match" type="button">Cancel search <span>×</span></button>
+        </div>
+      </section>
+
+      <section class="screen game-screen" id="game-screen" hidden>
+        <div class="game-topline">
+          <div><span class="section-label">LIVE DUEL</span><span class="room-id">ROOM <b id="room-id">--------</b></span></div>
+          <div class="race-clock"><span class="clock-icon" aria-hidden="true">◷</span><span id="race-clock">00:00</span></div>
+        </div>
+        <div class="versus-panel">
+          <article class="racer-card racer-self">
+            <div class="racer-heading"><span class="racer-avatar" id="self-avatar">Y</span><div><span class="racer-label">YOU</span><strong id="self-name">You</strong></div><span class="racer-live" id="self-live">READY</span></div>
+            <div class="racer-stats"><div><strong id="self-wpm">0</strong><span>WPM</span></div><div><strong id="self-accuracy">100<span>%</span></strong><span>ACCURACY</span></div></div>
+            <div class="progress-track"><span id="self-progress"></span></div>
+          </article>
+          <div class="versus">VS<span></span></div>
+          <article class="racer-card">
+            <div class="racer-heading"><span class="racer-avatar opponent-avatar" id="opponent-avatar">?</span><div><span class="racer-label">OPPONENT</span><strong id="opponent-name">Waiting…</strong></div><span class="racer-live" id="opponent-live">READY</span></div>
+            <div class="racer-stats"><div><strong id="opponent-wpm">0</strong><span>WPM</span></div><div><strong id="opponent-accuracy">100<span>%</span></strong><span>ACCURACY</span></div></div>
+            <div class="progress-track"><span id="opponent-progress"></span></div>
+          </article>
+        </div>
+        <div class="passage-card">
+          <div class="passage-heading"><span>TYPE THE PASSAGE</span><span id="passage-progress">0 / 0</span></div>
+          <div class="passage-text" id="passage-text" aria-label="Typing passage"></div>
+          <label class="sr-only" for="typing-input">Type the passage shown above</label>
+          <textarea id="typing-input" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Your typing starts when the countdown ends…" disabled></textarea>
+          <div class="typing-foot"><span id="typing-hint">Waiting for both players to be ready…</span><span class="keyboard-hint">FOCUS ON THE TEXT <kbd>⌘</kbd><kbd>↵</kbd></span></div>
+        </div>
+        <div class="countdown-overlay" id="countdown-overlay" hidden><span id="countdown-value">3</span><small>GET READY</small></div>
+      </section>
+
+      <section class="screen results-screen" id="results-screen" hidden>
+        <div class="results-heading">
+          <span class="eyebrow"><span class="eyebrow-line"></span>DUEL COMPLETE</span>
+          <h1 id="result-title">A new champion.</h1>
+          <p id="result-subtitle">The arena has spoken.</p>
+        </div>
+        <div class="results-table-wrap">
+          <div class="results-table-heading"><span>FINAL STANDINGS</span><span id="result-room">ROOM --------</span></div>
+          <div class="results-columns"><span>PLAYER</span><span>WPM</span><span>ACCURACY</span><span>TIME</span><span>PLACE</span></div>
+          <div id="results-rows"></div>
+        </div>
+        <div class="results-actions">
+          <button class="button button-primary" id="rematch-button" type="button"><span>Request rematch</span><span class="button-arrow">↗</span></button>
+          <button class="button button-secondary" id="another-match" type="button">Find another match</button>
+        </div>
+        <p class="rematch-status" id="rematch-status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer><span>TYPE<span class="brand-accent">DUEL</span> <span class="footer-divider">/</span> REAL-TIME TYPING ARENA</span><span>BUILT FOR THE LOVE OF THE KEYS <b>⌁</b></span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
